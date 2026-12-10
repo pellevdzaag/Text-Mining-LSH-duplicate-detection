@@ -10,9 +10,8 @@ This project finds duplicate TV listings in four Web shops (Amazon, Newegg, Best
    - `w:` normalised title words. Shop names and boilerplate are removed, and inch and hertz notations are unified.
 
    Only the title and the key-value pairs are used. The `modelID` field is **only** used to build the gold standard for evaluation.
-2. **Min-hashing** (own implementation). Random hash functions `h(x) = (a·x + b) mod p` simulate row permutations.
-3. **LSH banding** (own implementation). The signature is split into *b* bands of *r* rows. Products that are identical in at least one band become candidate pairs. Pairs from the same Web shop are skipped.
-4. *(Next step)* Classify or cluster the candidate pairs to obtain the final duplicates and the F1-measure.
+2. **Min-hashing** Random hash functions `h(x) = (a·x + b) mod p` simulate row permutations.
+3. **LSH banding** The signature is split into *b* bands of *r* rows. Products that are identical in at least one band become candidate pairs. Pairs from the same Web shop are skipped.
 
 The baseline is the MSMP representation, which uses only title model words (van Dam et al., 2016).
 
@@ -21,6 +20,7 @@ The baseline is the MSMP representation, which uses only title model words (van 
 ```
 lsh_main.py     # bootstrap experiment for the LSH step: tables + plots
 f1_main.py      # bootstrap experiment for the full proposed method, first LSH then a logistic regression
+failure_analysis.py # failure analysis of the false negatives and false positives after the full method is applied
 dupdetect/
   data.py                 # loading the JSON, gold-standard duplicate pairs
   representation.py       # cleaning + proposed representation + MSMP baseline
@@ -36,14 +36,15 @@ results/                  # generated CSVs and plots
 pip install -r requirements.txt
 python lsh_main.py
 python f1_main.py
+python failure_analysis.py
 ```
 # Watch out, the path for the data file is hardcoded in the code, so make sure to adjust this to your own path
 
 The script writes:
 
-- `results/lsh_results.csv`: results averaged over bootstraps.
-- `results/pair_completeness.png`, `pair_quality.png`, `f1_star.png`: the measures plotted against the fraction of comparisons.
-
+- `results/lsh_results.csv`, `f1_results.csv`: results averaged over bootstraps.
+- `results/pair_completeness.png`, `pair_quality.png`, `f1_star.png`, `f1.png`: the measures plotted against the fraction of comparisons.
+- `results/failure_pairs.csv`, `failure_summary.csv`: the results of the failure analysis
 ## Evaluation
 
 Bootstrapping draws *N* products with replacement. The unique drawn products (about 63%) form the training set and the remaining products form the test set. All measures are computed on the test set and averaged over the bootstraps.
