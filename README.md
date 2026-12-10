@@ -19,12 +19,14 @@ The baseline is the MSMP representation, which uses only title model words (van 
 ## Code structure
 
 ```
-run_lsh_experiment.py     # bootstrap experiment for the LSH step: tables + plots
+lsh_main.py     # bootstrap experiment for the LSH step: tables + plots
+f1_main.py      # bootstrap experiment for the full proposed method, first LSH then a logistic regression
 dupdetect/
   data.py                 # loading the JSON, gold-standard duplicate pairs
   representation.py       # cleaning + proposed representation + MSMP baseline
   lsh.py                  # min-hash signatures and LSH banding
   evaluation.py           # bootstrap split, PQ, PC, F1*, fraction of comparisons
+  classifier.py           # logistic regression to classify if a candidate pair is a duplicate
 results/                  # generated CSVs and plots
 ```
 
@@ -32,8 +34,10 @@ results/                  # generated CSVs and plots
 
 ```bash
 pip install -r requirements.txt
-python run_lsh_experiment.py --data ../TVs-all-merged.json --bootstraps 5
+python lsh_main.py
+python f1_main.py
 ```
+# Watch out, the path for the data file is hardcoded in the code, so make sure to adjust this to your own path
 
 The script writes:
 
