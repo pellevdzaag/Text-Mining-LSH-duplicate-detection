@@ -73,9 +73,9 @@ def plot(avg, out_dir):
         ax.set_xlabel("Fraction of comparisons")
         ax.set_ylabel(label)
         if col != "pair_completeness":
-            ax.set_xlim(0, 0.1)
+            ax.set_xlim(0, 0.02)
         ax.grid(alpha=0.3)
-        ax.legend(fontsize=8)
+        ax.legend(fontsize=12)
         fig.tight_layout()
         fig.savefig(out_dir / f"{col}.png", dpi=150)
         plt.close(fig)

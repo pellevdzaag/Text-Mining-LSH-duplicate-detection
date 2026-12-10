@@ -30,7 +30,7 @@ def product_info(products):
     info = []
     for p in products:
         kv = {}
-        for tok in kv_tokens(p, brand_vocab):        # e.g. "kv:size=46"
+        for tok in sorted(kv_tokens(p, brand_vocab)):        # e.g. "kv:size=46"
             attr, value = tok[3:].split("=", 1)
             kv[attr] = value
         info.append({

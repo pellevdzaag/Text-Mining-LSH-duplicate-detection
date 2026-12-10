@@ -1,0 +1,10 @@
+error,cause,per_test_set,share_of_error_type
+false negative (classifier),no product code in one of the titles,6.6,0.6346153846153847
+false negative (classifier),removed by one-match-per-webshop rule,3.0,0.2884615384615385
+false negative (classifier),probability just below threshold,0.8,0.07692307692307694
+false positive (classifier),share a complete product code,10.0,0.5681818181818182
+false positive (classifier),"no product code, matching core attributes",6.2,0.35227272727272735
+false positive (classifier),very similar product codes (same series),1.4,0.07954545454545454
+missed by LSH,no product code in one of the titles,2.8,0.5599999999999999
+missed by LSH,same webshop (skipped by design),2.0,0.4
+missed by LSH,"similar codes, missed by chance (LSH)",0.2,0.04
