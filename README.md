@@ -12,6 +12,7 @@ This project finds duplicate TV listings in four Web shops (Amazon, Newegg, Best
    Only the title and the key-value pairs are used. The `modelID` field is **only** used to build the gold standard for evaluation.
 2. **Min-hashing** Random hash functions `h(x) = (a·x + b) mod p` simulate row permutations.
 3. **LSH banding** The signature is split into *b* bands of *r* rows. Products that are identical in at least one band become candidate pairs. Pairs from the same Web shop are skipped.
+4. **Classifier** computes eight pair features (code 3-gram similarity, title word similarity and core attribute matches) and trains a logistic regression model that classifies the LSH candidate pairs as duplicates or non-duplicates.
 
 The baseline is the MSMP representation, which uses only title model words (van Dam et al., 2016).
 
